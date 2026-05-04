@@ -1,0 +1,387 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Nunito", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #0d1b2a;
+  transition: background 1.2s ease;
+}
+
+/* ─── Canvas de fundo ─── */
+#c {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ─── Wrapper ─── */
+.main-wrapper {
+  position: relative;
+  z-index: 1;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* ─── Barra de busca ─── */
+.search-bar .form-control {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 50px;
+  padding: 0.6rem 1.2rem;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.95rem;
+  backdrop-filter: blur(8px);
+  transition: border 0.2s, background 0.2s;
+}
+
+.search-bar .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.search-bar .form-control:focus {
+  outline: none;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.btn-search {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: 50px;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-search:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+/* ─── Card principal ─── */
+.weather-card {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 1.8rem;
+  color: #fff;
+  animation: fadeSlideIn 0.5s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Cidade + condição ─── */
+.city-label {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.condition-text {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* ─── Ícone principal (Bootstrap Icon) ─── */
+.weather-icon-main {
+  font-size: 3.2rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.weather-icon-main i {
+  display: block;
+}
+
+/* ─── Temperatura principal ─── */
+.temp-main {
+  font-size: 5rem;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -3px;
+  margin-bottom: 4px;
+}
+
+.feels-like {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.hilo {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+}
+
+/* ─── Stat cards ─── */
+.stat-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 0.7rem 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.stat-val {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ─── Títulos de seção ─── */
+.section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1rem;
+}
+
+/* ─── Previsão horária ─── */
+.hourly-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.15) transparent;
+}
+
+.hour-card {
+  flex: 0 0 68px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 10px 6px;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.hour-card.now {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hour-time {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 5px;
+}
+
+.hour-icon {
+  font-size: 1.35rem;
+  margin: 2px 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hour-temp {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.hour-rain {
+  font-size: 0.65rem;
+  color: #7ab3d4;
+  margin-top: 3px;
+}
+
+/* ─── Previsão diária ─── */
+.daily-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.day-row {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  gap: 10px;
+}
+
+.day-name {
+  width: 80px;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 600;
+}
+
+.day-icon {
+  font-size: 1.2rem;
+  width: 28px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.day-desc {
+  flex: 1;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.day-hi {
+  font-weight: 700;
+  color: #fff;
+}
+
+.day-lo {
+  color: rgba(255, 255, 255, 0.4);
+  margin-left: 8px;
+  font-size: 0.82rem;
+}
+
+/* ─── Rodapé ─── */
+.updated-at {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.25);
+  text-align: right;
+}
+
+/* ─── Erro ─── */
+.error-msg {
+  margin-top: 1rem;
+  color: #f08080;
+  background: rgba(240, 128, 128, 0.1);
+  border: 1px solid rgba(240, 128, 128, 0.25);
+  border-radius: 12px;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+/* ─── Temas de fundo (aplicados no body) ─── */
+body.theme-sunny   { background: #0d4a7a; }
+body.theme-cloudy  { background: #2a3a4a; }
+body.theme-rain    { background: #0e1c2e; }
+body.theme-storm   { background: #080810; }
+body.theme-snow    { background: #2a3d50; }
+body.theme-night   { background: #020612; }
+body.theme-fog     { background: #1e2830; }
+
+/* ─── Loading spinner ─── */
+.spinner-wrap {
+  text-align: center;
+  padding: 2rem;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ─── Mobile (≤ 480px) ─── */
+@media (max-width: 480px) {
+  .main-wrapper {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    justify-content: flex-start !important;
+  }
+
+  .search-bar {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 0.25rem;
+  }
+
+  .weather-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 20px;
+    padding: 1.2rem 1rem;
+  }
+
+  .city-label {
+    font-size: 1.2rem;
+  }
+
+  .temp-main {
+    font-size: 4rem;
+    letter-spacing: -2px;
+  }
+
+  .weather-icon-main {
+    font-size: 2.6rem;
+  }
+
+  .stat-card {
+    padding: 0.55rem 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+  }
+
+  .stat-val {
+    font-size: 0.88rem;
+  }
+
+  .hour-card {
+    flex: 0 0 60px;
+    padding: 8px 4px;
+  }
+
+  .hour-icon {
+    font-size: 1.15rem;
+  }
+
+  .hour-temp {
+    font-size: 0.8rem;
+  }
+
+  .day-desc {
+    display: none;
+  }
+
+  .day-name {
+    width: 68px;
+    font-size: 0.83rem;
+  }
+
+  .day-row {
+    padding: 7px 10px;
+    font-size: 0.83rem;
+  }
+}
+
+/* ─── Telas muito pequenas (≤ 360px) ─── */
+@media (max-width: 360px) {
+  .temp-main {
+    font-size: 3.4rem;
+  }
+
+  .city-label {
+    font-size: 1.05rem;
+  }
+
+  .hour-card {
+    flex: 0 0 54px;
+  }
+}
